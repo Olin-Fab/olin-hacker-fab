@@ -1,0 +1,45 @@
+/* content sections: heading-left rows and team (people, join, backers) */
+
+main { counter-reset: section; }
+.band { border-top: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: 200px minmax(0, 680px); gap: clamp(32px, 8vw, 80px); padding-block: 72px; }
+/* section labels are numbered, and stay in view while you read the section */
+.row > h2 { position: sticky; top: 32px; align-self: start; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; margin: 4px 0 0; }
+.row > h2::before { counter-increment: section; content: counter(section, decimal-leading-zero); display: block; margin-bottom: 8px; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
+
+/* sections fade up the first time they scroll into view (reveal.js adds .in) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .band > .shell { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .band.in > .shell { opacity: 1; transform: none; }
+}
+@media print {
+  .js .band > .shell { opacity: 1; transform: none; }
+}
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+.body p { margin: 0 0 18px; }
+.body .lead { font-size: 20px; line-height: 1.5; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+
+/* team */
+.people { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.people .open { color: var(--faint); text-decoration-style: dashed; text-decoration-color: var(--rule); }
+.people .open:hover { color: var(--ink); text-decoration-color: var(--accent); }
+
+/* team: joining, then who backs us */
+.body .join { margin-top: 24px; }
+.sub { margin: 40px 0 0; }
+.backers { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.backers li { flex: 0 1 240px; }
+.backer { display: grid; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; }
+.backer:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--paper)); }
+.backer .t { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.backer .label { font-size: 13px; color: var(--faint); font-weight: 400; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 48px; }
+  .row > h2 { position: static; margin: 0; }
+}
+@media (max-width: 560px) {
+  .body .lead { font-size: 18px; }
+  .backers li { flex-basis: 100%; }
+}

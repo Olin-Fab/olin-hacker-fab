@@ -1,0 +1,67 @@
+/* hero: title, lede and actions, filling the first screen, with a cue to keep going */
+
+.hero { position: relative; overflow: hidden; overflow: clip; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.hero-in { position: relative; width: 100%; padding-block: 72px 96px; }
+.hero h1 { font-size: clamp(40px, 8vw, 88px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; margin: 0; }
+.lede { font-size: 20px; line-height: 1.6; color: var(--muted); margin: 22px 0 0; max-width: 44ch; text-wrap: pretty; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 36px; font-size: 15px; font-weight: 400; }
+.pill { display: inline-flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 500; line-height: 1.4; color: #ffffff; background: var(--accent); padding: 9px 18px; border-radius: 12px; text-decoration: none; transition: background-color 0.15s, transform 0.15s; }
+.pill:hover { background: color-mix(in srgb, var(--accent) 86%, #000000); }
+.pill:active { transform: translateY(1px); }
+.pill .arrow { color: currentColor; }
+
+/* a faint die grid behind the hero, fading out toward the text, with one die lit.
+   the grid is anchored to the top right so the lit die always lands on a cell */
+.die-grid {
+  --cell: 44px;
+  --line: color-mix(in srgb, var(--ink) 9%, transparent);
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: right top;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 78% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+}
+/* the lit die sits inset in its cell; the cells before it in the row are tinted as already probed */
+.die {
+  position: absolute; right: calc(var(--cell) * 4 + 4px); top: calc(var(--cell) * 10 + 5px);
+  width: calc(var(--cell) - 8px); height: calc(var(--cell) - 8px);
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 40px 6px var(--glow);
+}
+.die::before {
+  content: ""; position: absolute; top: 0; right: calc(var(--cell) + 0px);
+  width: calc(var(--cell) * 3 - 8px); height: 100%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--hl) 0 calc(var(--cell) - 8px), transparent 0 var(--cell));
+}
+
+.scroll-cue { position: absolute; left: max(24px, calc((100% - 1008px) / 2 + 24px)); bottom: 32px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--faint); text-decoration: none; }
+.scroll-cue:hover { color: var(--ink); }
+.scroll-cue svg { width: 12px; height: 12px; color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* on load: the grid fades in, then the die lights up */
+  .die-grid { animation: fade-in 1.2s ease-out both; }
+  .die { animation: lit 0.5s ease-out 1s both; }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes lit { from { background: var(--hl); box-shadow: 0 0 0 0 transparent; } }
+  .scroll-cue svg { animation: nudge 1.8s ease-in-out 2s infinite; }
+  @keyframes nudge { 50% { transform: translateY(3px); } }
+}
+
+@media (max-width: 760px) {
+  .hero-in { padding-block: 44px 88px; }
+  .die-grid {
+    --cell: 36px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 45% at 80% 12%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 45% at 80% 12%, #000 0%, transparent 75%);
+  }
+  .die { right: calc(var(--cell) * 1 + 4px); top: calc(var(--cell) * 3 + 5px); }
+}
+@media (max-width: 560px) {
+  .lede { font-size: 17px; }
+  .scroll-cue { left: 16px; }
+}
