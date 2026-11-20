@@ -4,6 +4,7 @@
 :root {
   --paper: #FBF9F3;
   --ink: #1C1B17;
+  --text: #45433C;        /* body copy, a shade lighter than headings */
   --muted: #6D6A60;
   --rule: #DDD8CA;
   --accent: #009BDF;        /* olin blue */
@@ -16,7 +17,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #161512; --ink: #ECE8DF; --muted: #A9A498; --rule: #34312B;
+    --paper: #161512; --ink: #ECE8DF; --text: #CDC9BF; --muted: #A9A498; --rule: #34312B;
     --accent-ink: #009BDF;
     --hl: color-mix(in srgb, var(--accent) 30%, var(--paper));
     --hl-strong: color-mix(in srgb, var(--accent) 45%, var(--paper));
@@ -34,14 +35,14 @@ body {
   font-weight: 300;
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
-  color: var(--ink);
+  color: var(--text);
   background: var(--paper);
 }
 ::selection { background: var(--hl-strong); }
 
 .sans { font-family: var(--sans); }
 
-/* header: logo, title, text nav */
+/* header: title and logo */
 .top { position: relative; padding-top: 2.5rem; }
 h1 {
   position: relative;
@@ -57,11 +58,13 @@ h1 .logo {
   vertical-align: -0.08em;
   color: var(--accent);
 }
-.nav-links { position: relative; font-size: 1rem; font-weight: 500; }
-.nav-links a { margin-right: 14px; }
+h1 .logo { transition: transform .3s cubic-bezier(.3, .7, .3, 1); }
+h1 .logo:hover { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { h1 .logo { transition: none; } }
 
 
 /* sections: sans labels with a blue bar on the left */
+h1, h2, .lead { color: var(--ink); }
 h2, h3 { font-weight: 600; letter-spacing: 0; }
 h2 { margin: 2.75rem 0 .75rem; font-size: 1.3rem; border-left: 3px solid var(--accent); padding-left: .6em; }
 h3 { margin: 2rem 0 .25rem; font-size: 1rem; font-weight: 500; color: var(--muted); }
@@ -73,7 +76,6 @@ h3 { margin: 2rem 0 .25rem; font-size: 1rem; font-weight: 500; color: var(--mute
 a { color: var(--accent-ink); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .page-content a[href^="http"]::after,
-.nav-links a[href^="http"]::after,
 .foot a[href^="http"]::after {
   content: "";
   display: inline-block;
