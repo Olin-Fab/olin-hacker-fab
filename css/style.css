@@ -68,6 +68,7 @@ h1, h2, .lead { color: var(--ink); }
 h2, h3 { font-weight: 600; letter-spacing: 0; }
 h2 { margin: 2.75rem 0 .75rem; font-size: 1.3rem; border-left: 3px solid var(--accent); padding-left: .6em; }
 h3 { margin: 2rem 0 .25rem; font-size: 1rem; font-weight: 500; color: var(--muted); }
+h3.sponsors { margin-top: 1rem; }
 
 .lede { font-size: 1.15rem; color: var(--muted); margin-top: 1.5rem; }
 .lead { font-size: 1.2rem; line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; }
