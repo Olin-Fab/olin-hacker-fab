@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-03T04:31:25.702Z",
+        "reason": "same as Inter: incumbent body face kept at user's request"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T04:31:25.723Z",
+        "reason": "user asked to keep similar styling; warm paper is the incumbent background"
+      }
+    ]
+  }
+}

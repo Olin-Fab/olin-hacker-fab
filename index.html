@@ -3,50 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>olin hacker fab</title>
-<meta name="description" content="we're building a small student-run chip fab out of open-source tools at the olin college of engineering">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 3v6M20 3v6M12 23v6M20 23v6M3 12h6M3 20h6M23 12h6M23 20h6' stroke='%23009BDF' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='%23009BDF'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<title>cmos: chips made by olin students</title>
+<meta name="description" content="olin's hacker fab: we're building a small student-run chip fab out of open-source tools at the olin college of engineering">
+<meta name="theme-color" content="#FBF9F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161512" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">skip to content</a>
 
 <header class="top">
-  <h1 id="header" class="sans">olin hacker fab<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3v6M20 3v6M12 23v6M20 23v6M3 12h6M3 20h6M23 12h6M23 20h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="8" y="8" width="16" height="16" rx="3" fill="currentColor"/></svg></h1>
+  <h1 class="brand">
+    <picture>
+      <source srcset="assets/brand/cmos-lockup-reverse.svg" media="(prefers-color-scheme: dark)">
+      <img src="assets/brand/cmos-lockup.svg" width="316" height="120" alt="cmos: chips made by olin students">
+    </picture>
+  </h1>
 </header>
 
-<main id="main" class="page-content">
-  <p class="lede">we're building a small student-run chip fab out of open-source tools at the olin college of engineering</p>
+<main id="main">
+  <p class="lede">we're olin's chapter of <a href="https://docs.hackerfab.org/">hacker fab</a>, building a small student-run chip fab out of open-source tools at the olin college of engineering.</p>
 
-  <h2 class="sans" id="goal">goal</h2>
-  <p class="lead">giving undergrads the tools to design and fabricate their own chips</p>
-  <p>chip design is pretty open now. fabrication isn't. you send off a file, wait months, and never see your chip get made. we want olin students to do the whole thing themselves, from design to finished chip, with features big enough to see under a cheap microscope.</p>
+  <section>
+    <h2>goal</h2>
+    <div>
+      <p class="lead">giving undergrads the tools to design and fabricate their own chips.</p>
+      <p>chip design is pretty open now. fabrication isn't. you send off a file, wait months, and never see your chip get made. we want olin students to do the whole thing themselves, from design to finished chip, with features big enough to see under a cheap microscope.</p>
+    </div>
+  </section>
 
-  <h2 class="sans" id="team">team</h2>
-  <!--
-  <ul>
-    <li><a href="https://github.com/rcyaon" target="_blank" rel="noopener noreferrer">lena conde araujo</a></li>
-    <li><a class="open" href="https://discord.gg/Py6aJ8su" target="_blank" rel="noopener noreferrer">your name here</a></li>
-  </ul>
-  -->
-  <p>we're just getting started, so there's lots to do, and you don't need any fab experience. help build tools, write docs, or stop by to watch a chip get made. come say hi on <a class="hl" href="https://discord.gg/Py6aJ8su" target="_blank" rel="noopener noreferrer">discord</a>.</p>
+  <section>
+    <h2>team</h2>
+    <div>
+      <p>we're just getting started, so there's lots to do, and you don't need any fab experience. help build tools, write docs, or stop by to watch a chip get made. come say hi on <a class="hl" href="https://discord.gg/Py6aJ8su">discord</a>.</p>
+    </div>
+  </section>
 
-  <h3 class="sans sponsors">supported by</h3>
-  <ul>
-    <li><a href="https://vensa.si/" target="_blank" rel="noopener noreferrer">vensa</a></li>
-    <li><a href="https://basisfellowship.org/" target="_blank" rel="noopener noreferrer">basis fellowship</a></li>
-  </ul>
+  <section>
+    <h2>supported by</h2>
+    <ul>
+      <li><a href="https://vensa.si/">vensa</a></li>
+      <li><a href="https://basisfellowship.org/">basis</a></li>
+    </ul>
+  </section>
 </main>
 
 <footer class="foot">
+  <img class="strip" src="assets/brand/cmos-die-strip.svg" alt="" width="1086" height="46">
   <div class="meta">
     <span>1000 olin way, needham, ma</span>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="https://docs.hackerfab.org/" target="_blank" rel="noopener noreferrer">docs</a>
-      <a href="https://discord.gg/Py6aJ8su" target="_blank" rel="noopener noreferrer">join</a>
+      <a href="https://olin-cmos.github.io/docs/#/">docs</a>
+      <a href="https://github.com/olin-cmos">github</a>
+      <a href="https://discord.gg/Py6aJ8su">join</a>
     </nav>
   </div>
 </footer>
